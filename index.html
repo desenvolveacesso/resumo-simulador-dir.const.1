@@ -1,0 +1,1400 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Direito Constitucional I - Resumo e Simulado</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --box-bg: #f8f9fa;
+            --box-border: #dee2e6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-main);
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-bottom: 30px;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        
+        .tab-btn {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--dark-color);
+            transition: all 0.3s ease;
+            border-radius: 5px 5px 0 0;
+        }
+        
+        .tab-btn:hover {
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+        
+        .tab-btn.active {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .summary-section {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .summary-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        
+        .summary-section p {
+            margin-bottom: 15px;
+        }
+        
+        .summary-section ul, .summary-section ol {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .summary-section li {
+            margin-bottom: 8px;
+        }
+        
+        /* Novos estilos para conteúdo didático */
+        .reference-box {
+            background-color: var(--box-bg);
+            border-left: 4px solid var(--secondary-color);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .author-quote {
+            background-color: var(--box-bg);
+            border-left: 4px solid var(--accent-color);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+            font-style: italic;
+        }
+        
+        .constitution-ref {
+            background-color: #e8f4fc;
+            padding: 10px 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 4px solid #2c3e50;
+        }
+        
+        .constitution-ref h4 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .constitution-ref h4::before {
+            content: "⚖️";
+            margin-right: 8px;
+        }
+        
+        .comment-box {
+            background-color: #fff9e6;
+            padding: 12px 15px;
+            margin: 12px 0;
+            border-radius: 5px;
+            border-left: 4px solid var(--warning-color);
+        }
+        
+        .comment-box h4 {
+            color: #7d6608;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .comment-box h4::before {
+            content: "💡";
+            margin-right: 8px;
+        }
+        
+        .important {
+            background-color: #fce8e8;
+            padding: 12px 15px;
+            margin: 12px 0;
+            border-radius: 5px;
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .important h4 {
+            color: #c0392b;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .important h4::before {
+            content: "⚠️";
+            margin-right: 8px;
+        }
+        
+        .key-concept {
+            background-color: #eafaf1;
+            padding: 12px 15px;
+            margin: 12px 0;
+            border-radius: 5px;
+            border-left: 4px solid var(--success-color);
+        }
+        
+        .key-concept h4 {
+            color: #145a32;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .key-concept h4::before {
+            content: "🔑";
+            margin-right: 8px;
+        }
+        
+        .didactic-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        .didactic-table th, .didactic-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        
+        .didactic-table th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .didactic-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        /* Quiz Styles */
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .question {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .question-number {
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+        
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .option:hover {
+            background-color: #f9f9f9;
+            border-color: var(--secondary-color);
+        }
+        
+        .option input {
+            margin-right: 10px;
+        }
+        
+        .option.correct {
+            background-color: rgba(46, 204, 113, 0.1);
+            border-color: var(--success-color);
+        }
+        
+        .option.incorrect {
+            background-color: rgba(231, 76, 60, 0.1);
+            border-color: var(--accent-color);
+        }
+        
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .feedback.correct {
+            background-color: rgba(46, 204, 113, 0.1);
+            border-left: 4px solid var(--success-color);
+        }
+        
+        .feedback.incorrect {
+            background-color: rgba(231, 76, 60, 0.1);
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        #finish-btn {
+            display: block;
+            margin: 30px auto;
+            padding: 15px 40px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        #finish-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        #results {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+            display: none;
+        }
+        
+        #score {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .result-details {
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .wrong-answer {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .wrong-question {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+        
+        .explanation {
+            color: #666;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab-btn {
+                border-radius: 0;
+                text-align: center;
+            }
+            
+            .question {
+                padding: 15px;
+            }
+            
+            .didactic-table {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Direito Constitucional I</h1>
+            <p class="subtitle">Resumo do conteúdo e simulado com 40 questões</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="resumo">Resumo</button>
+            <button class="tab-btn" data-tab="simulado">Simulado (40 questões)</button>
+        </div>
+
+        <div id="resumo" class="tab-content active">
+            <div class="summary-section">
+                <h3>Introdução ao Direito Constitucional</h3>
+                <p>O Direito Constitucional é o ramo do estudo jurídico dedicado à estrutura básica do ordenamento normativo, examinando as regras matrizes de todo o direito positivo. Seu objeto imediato é a Constituição, que organiza racionalmente a sociedade, especialmente na sua feição política.</p>
+                
+                <div class="author-quote">
+                    <p>"O Direito Constitucional positivo é o ramo do direito público interno que tem por objeto primordial a organização do Estado, a estruturação de seus órgãos, o reconhecimento dos direitos individuais e a disciplina dos respectivos meios de garantia." (José Afonso da Silva)</p>
+                </div>
+                
+                <div class="constitution-ref">
+                    <h4>Constituição Federal de 1988</h4>
+                    <p><strong>Art. 1º</strong> - A República Federativa do Brasil, formada pela união indissolúvel dos Estados e Municípios e do Distrito Federal, constitui-se em Estado Democrático de Direito e tem como fundamentos:</p>
+                    <ul>
+                        <li>I - a soberania;</li>
+                        <li>II - a cidadania;</li>
+                        <li>III - a dignidade da pessoa humana;</li>
+                        <li>IV - os valores sociais do trabalho e da livre iniciativa;</li>
+                        <li>V - o pluralismo político.</li>
+                    </ul>
+                </div>
+                
+                <div class="comment-box">
+                    <h4>Comentário</h4>
+                    <p>O Direito Constitucional estabelece os parâmetros para toda a ordem jurídica. Todas as demais normas (leis ordinárias, complementares, medidas provisórias etc.) devem estar em conformidade com a Constituição, sob pena de serem declaradas inconstitucionais.</p>
+                </div>
+            </div>
+
+            <div class="summary-section">
+                <h3>Constitucionalismo e Conceito de Constituição</h3>
+                <p>Constitucionalismo é o movimento jurídico-político que visa estabelecer sistemas políticos democráticos a partir de Constituições documentais e rígidas, consagrando a separação dos Poderes e os direitos fundamentais.</p>
+                
+                <div class="key-concept">
+                    <h4>Conceitos Fundamentais</h4>
+                    <p><strong>Constituição em sentido material:</strong> Conjunto de normas que instituem e fixam as competências dos principais órgãos do Estado, bem como os direitos fundamentais.</p>
+                    <p><strong>Constituição em sentido formal:</strong> Documento escrito solene que positiva as normas jurídicas superiores da comunidade do Estado, dotado de rigidez e supremacia.</p>
+                </div>
+                
+                <div class="author-quote">
+                    <p>"A Constituição, no sentido moderno, é um corpo de leis escritas ou costumeiras, que regem a organização política do Estado, a aquisição e o exercício do poder, a forma de governo, os direitos individuais e as respectivas garantias." (Pontes de Miranda)</p>
+                </div>
+                
+                <div class="constitution-ref">
+                    <h4>Preâmbulo da CF/88</h4>
+                    <p>"Nós, representantes do povo brasileiro, reunidos em Assembléia Nacional Constituinte para instituir um Estado Democrático, destinado a assegurar o exercício dos direitos sociais e individuais, a liberdade, a segurança, o bem-estar, o desenvolvimento, a igualdade e a justiça como valores supremos de uma sociedade fraterna, pluralista e sem preconceitos, promulgamos, sob a proteção de Deus, a seguinte CONSTITUIÇÃO DA REPÚBLICA FEDERATIVA DO BRASIL."</p>
+                </div>
+            </div>
+
+            <div class="summary-section">
+                <h3>Poder Constituinte</h3>
+                <p>De acordo com Canotilho, o poder constituinte é uma questão de "poder", "força" ou "autoridade" política que cria, garante ou elimina uma Constituição.</p>
+                
+                <div class="key-concept">
+                    <h4>Classificação do Poder Constituinte</h4>
+                    <p><strong>Poder Constituinte Originário:</strong> Inicial, autônomo, ilimitado juridicamente, incondicionado, soberano, poder de fato e político, permanente.</p>
+                    <p><strong>Poder Constituinte Derivado:</strong> Criado e instituído pelo originário, limitado e condicionado aos parâmetros impostos pelo originário. Divide-se em:</p>
+                    <ul>
+                        <li>Reformador (emendas constitucionais)</li>
+                        <li>Decorrente (constituições estaduais)</li>
+                        <li>Revisor (revisão constitucional)</li>
+                    </ul>
+                </div>
+                
+                <div class="constitution-ref">
+                    <h4>CF/88 - Arts. 60 e 11 do ADCT</h4>
+                    <p><strong>Art. 60</strong> - Estabelece o processo de emenda constitucional, com suas limitações formais, circunstanciais e materiais.</p>
+                    <p><strong>Art. 11 do ADCT</strong> - Previu a revisão constitucional após 5 anos da promulgação, realizada em 1993.</p>
+                </div>
+                
+                <div class="important">
+                    <h4>Limitações ao Poder de Reforma</h4>
+                    <p>O poder constituinte derivado reformador encontra limites expressos na própria Constituição:</p>
+                    <ol>
+                        <li>Limitações formais (quórum especial, processo específico)</li>
+                        <li>Limitações circunstanciais (vedação em estado de defesa, intervenção federal etc.)</li>
+                        <li>Limitações materiais (cláusulas pétreas - art. 60, §4º)</li>
+                    </ol>
+                </div>
+                
+                <div class="author-quote">
+                    <p>"O poder constituinte originário é fato político; o poder constituinte derivado é poder jurídico, condicionado e limitado." (José Joaquim Gomes Canotilho)</p>
+                </div>
+            </div>
+
+            <div class="summary-section">
+                <h3>Interpretação e Aplicabilidade das Normas Constitucionais</h3>
+                <p>As normas constitucionais possuem características distintivas como superioridade jurídica, linguagem aberta com cláusulas gerais, conteúdo específico e dimensão política.</p>
+                
+                <table class="didactic-table">
+                    <tr>
+                        <th>Princípio</th>
+                        <th>Descrição</th>
+                        <th>Autor de Referência</th>
+                    </tr>
+                    <tr>
+                        <td>Unidade da Constituição</td>
+                        <td>A Constituição deve ser interpretada como um todo harmonioso</td>
+                        <td>Konrad Hesse</td>
+                    </tr>
+                    <tr>
+                        <td>Efeito integrador</td>
+                        <td>Soluções que reforcem a unidade política e social</td>
+                        <td>Peter Häberle</td>
+                    </tr>
+                    <tr>
+                        <td>Máxima efetividade</td>
+                        <td>Dar maior eficácia possível às normas constitucionais</td>
+                        <td>José Afonso da Silva</td>
+                    </tr>
+                    <tr>
+                        <td>Concordância prática</td>
+                        <td>Harmonizar bens jurídicos constitucionais em conflito</td>
+                        <td>Robert Alexy</td>
+                    </tr>
+                    <tr>
+                        <td>Força normativa</td>
+                        <td>Atribuir eficácia máxima às normas constitucionais</td>
+                        <td>Konrad Hesse</td>
+                    </tr>
+                    <tr>
+                        <td>Interpretação conforme</td>
+                        <td>Interpretar leis em conformidade com a Constituição</td>
+                        <td>Karl Engisch</td>
+                    </tr>
+                    <tr>
+                        <td>Proporcionalidade</td>
+                        <td>Adequação, necessidade e proporcionalidade em sentido estrito</td>
+                        <td>Robert Alexy</td>
+                    </tr>
+                </table>
+                
+                <div class="comment-box">
+                    <h4>Comentário</h4>
+                    <p>As normas constitucionais possuem aplicabilidade diferenciada. Algumas são de aplicação imediata (art. 5º, §1º), outras dependem de regulamentação infraconstitucional. A doutrina classifica as normas em: de eficácia plena, contida e limitada.</p>
+                </div>
+                
+                <div class="constitution-ref">
+                    <h4>CF/88 - Art. 5º, §1º</h4>
+                    <p>"As normas definidoras dos direitos e garantias fundamentais têm aplicação imediata."</p>
+                </div>
+            </div>
+
+            <div class="summary-section">
+                <h3>Formação Constitucional do Brasil</h3>
+                <p>O Brasil teve 7 constituições ao longo de sua história:</p>
+                
+                <table class="didactic-table">
+                    <tr>
+                        <th>Constituição</th>
+                        <th>Características Principais</th>
+                        <th>Contexto Histórico</th>
+                    </tr>
+                    <tr>
+                        <td>Constituição do Império (1824)</td>
+                        <td>Influência francesa, viés liberal, Poder Moderador</td>
+                        <td>Independência do Brasil</td>
+                    </tr>
+                    <tr>
+                        <td>Constituição da República (1891)</td>
+                        <td>Influência norte-americana, viés liberal, federalismo</td>
+                        <td>Proclamação da República</td>
+                    </tr>
+                    <tr>
+                        <td>Constituição de 1934</td>
+                        <td>Federalismo cooperativo, direitos trabalhistas</td>
+                        <td>Revolução de 1930</td>
+                    </tr>
+                    <tr>
+                        <td>Constituição de 1937 ("Polaca")</td>
+                        <td>Autoritária, outorgada, concentração de poder</td>
+                        <td>Estado Novo</td>
+                    </tr>
+                    <tr>
+                        <td>Constituição de 1946</td>
+                        <td>Redemocratização pós-Estado Novo</td>
+                        <td>Fim da Era Vargas</td>
+                    </tr>
+                    <tr>
+                        <td>Constituição de 1967</td>
+                        <td>Regime militar, atos institucionais</td>
+                        <td>Golpe Militar de 1964</td>
+                    </tr>
+                    <tr>
+                        <td>Constituição de 1988</td>
+                        <td>Redemocratização, "Constituição Cidadã"</td>
+                        <td>Fim do Regime Militar</td>
+                    </tr>
+                </table>
+                
+                <div class="author-quote">
+                    <p>"A Constituição de 1988 representa um marco na história constitucional brasileira, não apenas pelo processo democrático que a originou, mas também pela ampliação significativa do catálogo de direitos fundamentais e dos mecanismos de proteção." (Paulo Bonavides)</p>
+                </div>
+                
+                <div class="comment-box">
+                    <h4>Comentário</h4>
+                    <p>A evolução constitucional brasileira reflete as transformações políticas e sociais do país. A CF/88, conhecida como "Constituição Cidadã", ampliou significativamente o rol de direitos e garantias fundamentais, além de estabelecer novos mecanismos de participação popular.</p>
+                </div>
+            </div>
+
+            <div class="summary-section">
+                <h3>Princípios Fundamentais da CF/88</h3>
+                <p>Os princípios fundamentais encontram-se no Título I da Constituição e organizam a ordem política do Estado brasileiro:</p>
+                
+                <div class="constitution-ref">
+                    <h4>CF/88 - Arts. 1º a 4º</h4>
+                    <p><strong>Art. 1º</strong> - Fundamentos da República Federativa do Brasil</p>
+                    <p><strong>Art. 2º</strong> - Separação de Poderes</p>
+                    <p><strong>Art. 3º</strong> - Objetivos Fundamentais</p>
+                    <p><strong>Art. 4º</strong> - Princípios das Relações Internacionais</p>
+                </div>
+                
+                <div class="key-concept">
+                    <h4>Princípios Estruturantes</h4>
+                    <ul>
+                        <li><strong>Princípio Republicano:</strong> Forma de governo baseada na eletividade dos representantes, temporalidade dos mandatos e responsabilização dos governantes.</li>
+                        <li><strong>Princípio do Estado Democrático de Direito:</strong> Conjugação do Estado de Direito com a democracia participativa.</li>
+                        <li><strong>Princípio Federativo:</strong> Forma de Estado com autonomia dos entes federados (União, Estados, DF e Municípios).</li>
+                        <li><strong>Princípio da Separação de Poderes:</strong> Distribuição de funções entre Executivo, Legislativo e Judiciário.</li>
+                    </ul>
+                </div>
+                
+                <div class="author-quote">
+                    <p>"Os principíos fundamentais constituem a base axiológica da ordem constitucional, orientando a interpretação e aplicação de todo o ordenamento jurídico." (Luís Roberto Barroso)</p>
+                </div>
+            </div>
+
+            <div class="summary-section">
+                <h3>Teoria Geral dos Direitos Fundamentais</h3>
+                <p>Direitos fundamentais são posições jurídicas básicas reconhecidas ao indivíduo para garantir sua dignidade, liberdade e igualdade.</p>
+                
+                <div class="constitution-ref">
+                    <h4>CF/88 - Título II (Arts. 5º a 17)</h4>
+                    <p>A Constituição de 1988 dedica todo o Título II aos direitos e garantias fundamentais, divididos em:</p>
+                    <ul>
+                        <li>Direitos e deveres individuais e coletivos (Art. 5º)</li>
+                        <li>Direitos sociais (Arts. 6º a 11)</li>
+                        <li>Direitos de nacionalidade (Arts. 12 e 13)</li>
+                        <li>Direitos políticos (Arts. 14 a 17)</li>
+                    </ul>
+                </div>
+                
+                <table class="didactic-table">
+                    <tr>
+                        <th>Geração/Dimensão</th>
+                        <th>Direitos</th>
+                        <th>Características</th>
+                    </tr>
+                    <tr>
+                        <td>Primeira geração</td>
+                        <td>Direitos civis e políticos</td>
+                        <td>Liberdade, direitos de defesa</td>
+                    </tr>
+                    <tr>
+                        <td>Segunda geração</td>
+                        <td>Direitos sociais, econômicos e culturais</td>
+                        <td>Igualdade, direitos prestacionais</td>
+                    </tr>
+                    <tr>
+                        <td>Terceira geração</td>
+                        <td>Direitos de solidariedade</td>
+                        <td>Fraternidade, direitos transindividuais</td>
+                    </tr>
+                    <tr>
+                        <td>Quarta geração</td>
+                        <td>Direitos à democracia, informação e pluralismo</td>
+                        <td>Direitos da sociedade tecnológica</td>
+                    </tr>
+                    <tr>
+                        <td>Quinta geração</td>
+                        <td>Direito à paz</td>
+                        <td>Direito à não intervenção e coexistência pacífica</td>
+                    </tr>
+                </table>
+                
+                <div class="important">
+                    <h4>Características dos Direitos Fundamentais</h4>
+                    <ul>
+                        <li>Universalidade</li>
+                        <li>Historicidade</li>
+                        <li>Concorrência</li>
+                        <li>Limitabilidade</li>
+                        <li>Inalienabilidade</li>
+                        <li>Imprescritibilidade</li>
+                        <li>Irrenunciabilidade</li>
+                        <li>Eficácia horizontal</li>
+                    </ul>
+                </div>
+                
+                <div class="author-quote">
+                    <p>"Os direitos fundamentais são a expressão jurídica da dignidade da pessoa humana, constituindo o núcleo essencial de todo o ordenamento constitucional." (Ingo Wolfgang Sarlet)</p>
+                </div>
+            </div>
+
+            <div class="summary-section">
+                <h3>Controle de Constitucionalidade</h3>
+                <p>Mecanismo para garantir a supremacia da Constituição frente a leis ou atos normativos incompatíveis.</p>
+                
+                <div class="constitution-ref">
+                    <h4>CF/88 - Arts. 102 e 103</h4>
+                    <p><strong>Art. 102, I</strong> - Competência do STF para processar e julgar ações diretas de inconstitucionalidade.</p>
+                    <p><strong>Art. 103</strong> - Legitimados para propor ação direta de inconstitucionalidade.</p>
+                </div>
+                
+                <table class="didactic-table">
+                    <tr>
+                        <th>Classificação</th>
+                        <th>Modalidades</th>
+                    </tr>
+                    <tr>
+                        <td>Quanto ao órgão</td>
+                        <td>Político ou judicial</td>
+                    </tr>
+                    <tr>
+                        <td>Quanto ao momento</td>
+                        <td>Preventivo ou repressivo</td>
+                    </tr>
+                    <tr>
+                        <td>Quanto ao órgão judicial</td>
+                        <td>Difuso ou concentrado</td>
+                    </tr>
+                    <tr>
+                        <td>Quanto à forma</td>
+                        <td>Incidental ou via ação direta</td>
+                    </tr>
+                </table>
+                
+                <div class="key-concept">
+                    <h4>Espécies de Inconstitucionalidade</h4>
+                    <ul>
+                        <li><strong>Formal:</strong> Vício no processo de formação</li>
+                        <li><strong>Material:</strong> Conteúdo incompatível com a Constituição</li>
+                        <li><strong>Por ação:</strong> Norma que viola a Constituição</li>
+                        <li><strong>Por omissão:</strong> Inércia do legislador em regulamentar norma constitucional</li>
+                        <li><strong>Total:</strong> Invalida toda a norma</li>
+                        <li><strong>Parcial:</strong> Invalida apenas parte da norma</li>
+                    </ul>
+                </div>
+                
+                <div class="important">
+                    <h4>Ações de Controle Concentrado</h4>
+                    <ul>
+                        <li>ADIn - Ação Direta de Inconstitucionalidade</li>
+                        <li>ADC - Ação Declaratória de Constitucionalidade</li>
+                        <li>ADPF - Arguição de Descumprimento de Preceito Fundamental</li>
+                        <li>ADO - Ação Direta de Inconstitucionalidade por Omissão</li>
+                    </ul>
+                </div>
+                
+                <div class="author-quote">
+                    <p>"O controle de constitucionalidade é a garantia dos garantidores, o instrumento através do qual se assegura a supremacia da Constituição e a proteção dos direitos fundamentais." (Gilmar Mendes)</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="simulado" class="tab-content">
+            <div class="quiz-container">
+                <form id="quiz-form">
+                    <!-- As 40 questões serão inseridas aqui via JavaScript -->
+                </form>
+                
+                <button id="finish-btn" style="display: none;">Finalizar Simulado</button>
+                
+                <div id="results">
+                    <h2>Resultado do Simulado</h2>
+                    <div id="score"></div>
+                    <div id="result-details" class="result-details"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>Material baseado no conteúdo da disciplina Direito Constitucional I - Prof. Marcos Melo</p>
+            <p>Referências bibliográficas: José Afonso da Silva, Paulo Bonavides, Canotilho, Luís Roberto Barroso, Gilmar Mendes, Ingo Wolfgang Sarlet</p>
+        </div>
+    </footer>
+
+    <script>
+        // Dados das questões
+        const questions = [
+            {
+                question: "1. O que é o Direito Constitucional?",
+                options: [
+                    "a) Ramo do direito que estuda apenas a organização do Estado",
+                    "b) Ramo do estudo jurídico dedicado à estrutura básica do ordenamento normativo",
+                    "c) Disciplina que trata exclusivamente dos direitos fundamentais",
+                    "d) Área do direito que regula as relações entre particulares"
+                ],
+                answer: 1,
+                explanation: "O Direito Constitucional é o ramo do estudo jurídico dedicado à estrutura básica do ordenamento normativo, examinando as regras matrizes de todo o direito positivo."
+            },
+            {
+                question: "2. Segundo José Afonso da Silva, qual é o objeto primordial do Direito Constitucional?",
+                options: [
+                    "a) A organização do Estado e a estruturação de seus órgãos",
+                    "b) A regulamentação dos direitos civis",
+                    "c) A fiscalização dos atos administrativos",
+                    "d) A aplicação das leis ordinárias"
+                ],
+                answer: 0,
+                explanation: "José Afonso da Silva define o Direito Constitucional positivo como o ramo do direito público interno que tem por objeto primordial a organização do Estado, a estruturação de seus órgãos, o reconhecimento dos direitos individuais e a disciplina dos respectivos meios de garantia."
+            },
+            {
+                question: "3. Quais são os fundamentos da República Federativa do Brasil, segundo o art. 1º da CF/88?",
+                options: [
+                    "a) Soberania, cidadania, dignidade da pessoa humana, valores sociais do trabalho e livre iniciativa, pluralismo político",
+                    "b) Soberania, justiça social, desenvolvimento nacional, erradicação da pobreza, promoção do bem comum",
+                    "c) Independência nacional, autodeterminação dos povos, não-intervenção, igualdade entre os Estados",
+                    "d) Vida, liberdade, igualdade, segurança, propriedade"
+                ],
+                answer: 0,
+                explanation: "O art. 1º da CF/88 estabelece como fundamentos: I - a soberania; II - a cidadania; III - a dignidade da pessoa humana; IV - os valores sociais do trabalho e da livre iniciativa; V - o pluralismo político."
+            },
+            {
+                question: "4. O que é o constitucionalismo?",
+                options: [
+                    "a) Movimento que defende a supremacia do Poder Executivo",
+                    "b) Movimento jurídico-político que visa estabelecer sistemas políticos democráticos a partir de Constituições",
+                    "c) Teoria que prega a supremacia do direito internacional sobre o direito interno",
+                    "d) Sistema de governo baseado na concentração de poderes"
+                ],
+                answer: 1,
+                explanation: "Constitucionalismo é o movimento jurídico-político que visa estabelecer sistemas políticos democráticos a partir de Constituições documentais e rígidas, consagrando a separação dos Poderes e os direitos fundamentais."
+            },
+            {
+                question: "5. Qual a diferença entre Constituição em sentido material e formal?",
+                options: [
+                    "a) Material é escrita, formal é costumeira",
+                    "b) Material refere-se ao conteúdo, formal ao documento solene",
+                    "c) Material trata de direitos, formal trata de organização do Estado",
+                    "d) Não há diferença, são conceitos equivalentes"
+                ],
+                answer: 1,
+                explanation: "Constituição em sentido material: conjunto de normas que instituem e fixam as competências dos principais órgãos do Estado, bem como os direitos fundamentais. Constituição em sentido formal: documento escrito solene que positiva as normas jurídicas superiores da comunidade do Estado, dotado de rigidez e supremacia."
+            },
+            {
+                question: "6. Como Pontes de Miranda define a Constituição?",
+                options: [
+                    "a) Como um conjunto de princípios gerais do direito",
+                    "b) Como um corpo de leis escritas ou costumeiras que regem a organização política do Estado",
+                    "c) Como a expressão da vontade do povo através de seus representantes",
+                    "d) Como o documento que estabelece apenas os direitos individuais"
+                ],
+                answer: 1,
+                explanation: "Pontes de Miranda define a Constituição como 'um corpo de leis escritas ou costumeiras, que regem a organização política do Estado, a aquisição e o exercício do poder, a forma de governo, os direitos individuais e as respectivas garantias'."
+            },
+            {
+                question: "7. O que é o Poder Constituinte?",
+                options: [
+                    "a) Poder de reformar a Constituição através de emendas",
+                    "b) Poder de interpretar a Constituição",
+                    "c) Poder político que cria, garante ou elimina uma Constituição",
+                    "d) Poder de aplicar a Constituição aos casos concretos"
+                ],
+                answer: 2,
+                explanation: "De acordo com Canotilho, o poder constituinte é uma questão de 'poder', 'força' ou 'autoridade' política que cria, garante ou elimina uma Constituição."
+            },
+            {
+                question: "8. Quais são as características do Poder Constituinte Originário?",
+                options: [
+                    "a) Limitado, condicionado e derivado",
+                    "b) Inicial, autônomo, ilimitado juridicamente, incondicionado",
+                    "c) Temporário, restrito e controlado",
+                    "d) Secundário, dependente e regulado"
+                ],
+                answer: 1,
+                explanation: "O Poder Constituinte Originário é inicial, autônomo, ilimitado juridicamente, incondicionado, soberano, poder de fato e político, permanente."
+            },
+            {
+                question: "9. Quais são as espécies de Poder Constituinte Derivado?",
+                options: [
+                    "a) Originário e decorrente",
+                    "b) Reformador, decorrente e revisor",
+                    "c) Legislativo, executivo e judiciário",
+                    "d) Nacional, estadual e municipal"
+                ],
+                answer: 1,
+                explanation: "O Poder Constituinte Derivado divide-se em: Reformador (emendas constitucionais), Decorrente (constituições estaduais) e Revisor (revisão constitucional)."
+            },
+            {
+                question: "10. Onde estão previstos os limites ao poder de reforma constitucional?",
+                options: [
+                    "a) Apenas na jurisprudência do STF",
+                    "b) No art. 5º da CF/88",
+                    "c) No art. 60 da CF/88",
+                    "d) Na Lei de Introdução às Normas do Direito Brasileiro"
+                ],
+                answer: 2,
+                explanation: "O art. 60 da CF/88 estabelece o processo de emenda constitucional, com suas limitações formais, circunstanciais e materiais."
+            },
+            {
+                question: "11. Quais são os tipos de limitações ao poder de reforma constitucional?",
+                options: [
+                    "a) Temporais, espaciais e materiais",
+                    "b) Formais, circunstanciais e materiais",
+                    "c) Políticas, jurídicas e sociais",
+                    "d) Subjetivas, objetivas e procedimentais"
+                ],
+                answer: 1,
+                explanation: "As limitações ao poder de reforma constitucional são: formais (quórum especial, processo específico), circunstanciais (vedação em estado de defesa, intervenção federal etc.) e materiais (cláusulas pétreas - art. 60, §4º)."
+            },
+            {
+                question: "12. O que são cláusulas pétreas?",
+                options: [
+                    "a) Disposições transitórias da Constituição",
+                    "b) Normas que não podem ser alteradas nem por emenda constitucional",
+                    "c) Princípios fundamentais do Estado brasileiro",
+                    "d) Direitos e garantias que podem ser suspensos em caso de emergência"
+                ],
+                answer: 1,
+                explanation: "As cláusulas pétreas são matérias que não podem ser abolidas por emenda constitucional, conforme previsto no art. 60, §4º da CF/88."
+            },
+            {
+                question: "13. Qual princípio de interpretação constitucional defende que a Constituição deve ser interpretada como um todo harmonioso?",
+                options: [
+                    "a) Princípio da máxima efetividade",
+                    "b) Princípio da unidade da Constituição",
+                    "c) Princípio do efeito integrador",
+                    "d) Princípio da interpretação conforme"
+                ],
+                answer: 1,
+                explanation: "O princípio da unidade da Constituição, defendido por Konrad Hesse, estabelece que a Constituição deve ser interpretada como um todo harmonioso, evitando contradições entre suas normas."
+            },
+            {
+                question: "14. Qual princípio defende que se deve dar maior eficácia possível às normas constitucionais?",
+                options: [
+                    "a) Princípio da concordância prática",
+                    "b) Princípio da força normativa",
+                    "c) Princípio da máxima efetividade",
+                    "d) Princípio da proporcionalidade"
+                ],
+                answer: 2,
+                explanation: "O princípio da máxima efetividade, defendido por José Afonso da Silva, estabelece que se deve dar maior eficácia possível às normas constitucionais."
+            },
+            {
+                question: "15. O que estabelece o art. 5º, §1º da CF/88?",
+                options: [
+                    "a) A aplicação imediata das normas definidoras dos direitos e garantias fundamentais",
+                    "b) A possibilidade de restrição de direitos em caso de estado de sítio",
+                    "c) A igualdade de todos perante a lei",
+                    "d) A inviolabilidade do direito à vida"
+                ],
+                answer: 0,
+                explanation: "O art. 5º, §1º da CF/88 estabelece que 'as normas definidoras dos direitos e garantias fundamentais têm aplicação imediata'."
+            },
+            {
+                question: "16. Quantas Constituições o Brasil já teve?",
+                options: [
+                    "a) 5",
+                    "b) 6",
+                    "c) 7",
+                    "d) 8"
+                ],
+                answer: 2,
+                explanation: "O Brasil teve 7 constituições: 1824, 1891, 1934, 1937, 1946, 1967 e 1988."
+            },
+            {
+                question: "17. Qual Constituição brasileira instituiu o Poder Moderador?",
+                options: [
+                    "a) Constituição de 1891",
+                    "b) Constituição de 1934",
+                    "c) Constituição de 1824",
+                    "d) Constituição de 1946"
+                ],
+                answer: 2,
+                explanation: "A Constituição do Império de 1824 instituiu o Poder Moderador, exercido pelo Imperador."
+            },
+            {
+                question: "18. Por que a Constituição de 1988 é conhecida como 'Constituição Cidadã'?",
+                options: [
+                    "a) Porque foi outorgada pelo presidente da República",
+                    "b) Porque estabeleceu direitos apenas para os cidadãos brasileiros",
+                    "c) Porque ampliou significativamente o rol de direitos e garantias fundamentais",
+                    "d) Porque foi a primeira constituição do Brasil"
+                ],
+                answer: 2,
+                explanation: "A CF/88 é conhecida como 'Constituição Cidadã' porque ampliou significativamente o rol de direitos e garantias fundamentais, além de estabelecer novos mecanismos de participação popular."
+            },
+            {
+                question: "19. Quais são os princípios fundamentais da República Federativa do Brasil?",
+                options: [
+                    "a) Soberania, cidadania, dignidade da pessoa humana, valores sociais do trabalho, pluralismo político",
+                    "b) Legalidade, impessoalidade, moralidade, publicidade, eficiência",
+                    "c) Independência nacional, autodeterminação dos povos, não-intervenção, igualdade entre os Estados",
+                    "d) Vida, liberdade, igualdade, segurança, propriedade"
+                ],
+                answer: 0,
+                explanation: "Os princípios fundamentais estão previstos no art. 1º da CF/88: soberania, cidadania, dignidade da pessoa humana, valores sociais do trabalho e livre iniciativa, pluralismo político."
+            },
+            {
+                question: "20. O que é o princípio do Estado Democrático de Direito?",
+                options: [
+                    "a) Conjugação do Estado de Direito com a democracia participativa",
+                    "b) Supremacia do Poder Judiciário sobre os demais poderes",
+                    "c) Concentração de poderes nas mãos do Executivo",
+                    "d) Prevalência dos direitos coletivos sobre os individuais"
+                ],
+                answer: 0,
+                explanation: "O princípio do Estado Democrático de Direito representa a conjugação do Estado de Direito com a democracia participativa."
+            },
+            {
+                question: "21. Como se divide o Título II da CF/88?",
+                options: [
+                    "a) Direitos individuais, direitos sociais, direitos de nacionalidade, direitos políticos",
+                    "b) Direitos civis, políticos, sociais e humanos",
+                    "c) Direitos fundamentais, garantias fundamentais, remédios constitucionais",
+                    "d) Direitos e deveres individuais, direitos difusos, direitos coletivos"
+                ],
+                answer: 0,
+                explanation: "O Título II da CF/88 divide-se em: direitos e deveres individuais e coletivos (Art. 5º), direitos sociais (Arts. 6º a 11), direitos de nacionalidade (Arts. 12 e 13) e direitos políticos (Arts. 14 a 17)."
+            },
+            {
+                question: "22. Quais são as dimensões ou gerações de direitos fundamentais?",
+                options: [
+                    "a) Direitos civis, políticos, econômicos e culturais",
+                    "b) Direitos individuais, coletivos, difusos e transindividuais",
+                    "c) Primeira geração (liberdade), segunda geração (igualdade), terceira geração (fraternidade)",
+                    "d) Direitos nacionais, internacionais, regionais e locais"
+                ],
+                answer: 2,
+                explanation: "As dimensões ou gerações de direitos fundamentais são: primeira geração (direitos civis e políticos - liberdade), segunda geração (direitos sociais, econômicos e culturais - igualdade), terceira geração (direitos de solidariedade - fraternidade), além das quarta e quinta gerações."
+            },
+            {
+                question: "23. Quais são algumas características dos direitos fundamentais?",
+                options: [
+                    "a) Temporariedade, renunciabilidade, relatividade",
+                    "b) Universalidade, historicidade, concorrência, limitabilidade",
+                    "c) Absolutismo, perenidade, exclusividade",
+                    "d) Regionalidade, revogabilidade, transferibilidade"
+                ],
+                answer: 1,
+                explanation: "As características dos direitos fundamentais incluem: universalidade, historicidade, concorrência, limitabilidade, inalienabilidade, imprescritibilidade, irrenunciabilidade e eficácia horizontal."
+            },
+            {
+                question: "24. O que é controle de constitucionalidade?",
+                options: [
+                    "a) Mecanismo para garantir a supremacia da Constituição",
+                    "b) Controle do Poder Judiciário pelo Poder Executivo",
+                    "c) Fiscalização das contas públicas pelo Tribunal de Contas",
+                    "d) Verificação da legalidade dos atos administrativos"
+                ],
+                answer: 0,
+                explanation: "Controle de constitucionalidade é o mecanismo para garantir a supremacia da Constituição frente a leis ou atos normativos incompatíveis."
+            },
+            {
+                question: "25. Quais são as modalidades de controle de constitucionalidade quanto ao órgão?",
+                options: [
+                    "a) Preventivo e repressivo",
+                    "b) Difuso e concentrado",
+                    "c) Político e judicial",
+                    "d) Incidental e principal"
+                ],
+                answer: 2,
+                explanation: "Quanto ao órgão, o controle de constitucionalidade classifica-se em político (realizado por órgão não jurisdicional) e judicial (realizado pelo Poder Judiciário)."
+            },
+            {
+                question: "26. Quais são as modalidades de controle de constitucionalidade quanto ao momento?",
+                options: [
+                    "a) Preventivo e repressivo",
+                    "b) Difuso e concentrado",
+                    "c) Político e judicial",
+                    "d) Incidental e principal"
+                ],
+                answer: 0,
+                explanation: "Quanto ao momento, o controle de constitucionalidade classifica-se em preventivo (antes da entrada em vigor da norma) e repressivo (após a entrada em vigor da norma)."
+            },
+            {
+                question: "27. Quais são as modalidades de controle de constitucionalidade quanto ao órgão judicial?",
+                options: [
+                    "a) Preventivo e repressivo",
+                    "b) Difuso e concentrado",
+                    "c) Político e judicial",
+                    "d) Incidental e principal"
+                ],
+                answer: 1,
+                explanation: "Quanto ao órgão judicial, o controle de constitucionalidade classifica-se em difuso (realizado por qualquer juiz ou tribunal) e concentrado (realizado apenas por determinado tribunal)."
+            },
+            {
+                question: "28. O que é inconstitucionalidade formal?",
+                options: [
+                    "a) Vício no conteúdo da norma",
+                    "b) Vício no processo de formação da norma",
+                    "c) Omissão do legislador em regulamentar norma constitucional",
+                    "d) Incompatibilidade total da norma com a Constituição"
+                ],
+                answer: 1,
+                explanation: "Inconstitucionalidade formal é o vício no processo de formação da norma."
+            },
+            {
+                question: "29. O que é inconstitucionalidade material?",
+                options: [
+                    "a) Vício no conteúdo da norma",
+                    "b) Vício no processo de formação da norma",
+                    "c) Omissão do legislador em regulamentar norma constitucional",
+                    "d) Incompatibilidade parcial da norma com a Constituição"
+                ],
+                answer: 0,
+                explanation: "Inconstitucionalidade material é o vício no conteúdo da norma, que se mostra incompatível com a Constituição."
+            },
+            {
+                question: "30. O que é inconstitucionalidade por omissão?",
+                options: [
+                    "a) Vício no conteúdo da norma",
+                    "b) Vício no processo de formação da norma",
+                    "c) Inércia do legislador em regulamentar norma constitucional",
+                    "d) Incompatibilidade total da norma com a Constituição"
+                ],
+                answer: 2,
+                explanation: "Inconstitucionalidade por omissão é a inércia do legislador em regulamentar norma constitucional."
+            },
+            {
+                question: "31. Quais são as principais ações de controle concentrado?",
+                options: [
+                    "a) Habeas corpus, mandado de segurança, ação popular",
+                    "b) ADIn, ADC, ADPF, ADO",
+                    "c) Ação civil pública, ação de improbidade administrativa",
+                    "d) Recurso ordinário, recurso especial, recurso extraordinário"
+                ],
+                answer: 1,
+                explanation: "As principais ações de controle concentrado são: ADIn (Ação Direta de Inconstitucionalidade), ADC (Ação Declaratória de Constitucionalidade), ADPF (Arguição de Descumprimento de Preceito Fundamental) e ADO (Ação Direta de Inconstitucionalidade por Omissão)."
+            },
+            {
+                question: "32. Qual o órgão competente para processar e julgar as ações diretas de inconstitucionalidade?",
+                options: [
+                    "a) Supremo Tribunal Federal",
+                    "b) Superior Tribunal de Justiça",
+                    "c) Tribunal Regional Federal",
+                    "d) Presidente da República"
+                ],
+                answer: 0,
+                explanation: "Compete ao Supremo Tribunal Federal processar e julgar ações diretas de inconstitucionalidade, conforme art. 102, I da CF/88."
+            },
+            {
+                question: "33. Quem são os legitimados para propor ação direta de inconstitucionalidade?",
+                options: [
+                    "a) Qualquer cidadão",
+                    "b) Apenas o Procurador-Geral da República",
+                    "c) Os listados no art. 103 da CF/88",
+                    "d) Apenas os partidos políticos"
+                ],
+                answer: 2,
+                explanation: "Os legitimados para propor ação direta de inconstitucionalidade estão listados no art. 103 da CF/88."
+            },
+            {
+                question: "34. O que é o princípio da separação de poderes?",
+                options: [
+                    "a) Concentração de funções em um único poder",
+                    "b) Distribuição de funções entre Executivo, Legislativo e Judiciário",
+                    "c) Supremacia do Poder Executivo sobre os demais",
+                    "d) Subordinação do Poder Judiciário ao Legislativo"
+                ],
+                answer: 1,
+                explanation: "O princípio da separação de poderes estabelece a distribuição de funções entre Executivo, Legislativo e Judiciário."
+            },
+            {
+                question: "35. O que é o princípio federativo?",
+                options: [
+                    "a) Forma de Estado com autonomia dos entes federados",
+                    "b) Forma de governo republicana",
+                    "c) Sistema de governo presidencialista",
+                    "d) Regime político democrático"
+                ],
+                answer: 0,
+                explanation: "O princípio federativo estabelece a forma de Estado com autonomia dos entes federados (União, Estados, DF e Municípios)."
+            },
+            {
+                question: "36. Qual a diferença entre forma de Estado e forma de governo?",
+                options: [
+                    "a) Forma de Estado refere-se à estrutura territorial, forma de governo à maneira de exercício do poder",
+                    "b) São conceitos equivalentes",
+                    "c) Forma de Estado refere-se ao regime político, forma de governo à estrutura territorial",
+                    "d) Forma de Estado trata da relação entre poderes, forma de governo da organização territorial"
+                ],
+                answer: 0,
+                explanation: "Forma de Estado refere-se à estrutura territorial (unitário, federado, confederado), enquanto forma de governo refere-se à maneira de exercício do poder (monarquia, república)."
+            },
+            {
+                question: "37. Quais são os objetivos fundamentais da República Federativa do Brasil?",
+                options: [
+                    "a) Construir uma sociedade livre, justa e solidária; garantir o desenvolvimento nacional; erradicar a pobreza; promover o bem de todos",
+                    "b) Soberania, cidadania, dignidade da pessoa humana, valores sociais do trabalho, pluralismo político",
+                    "c) Independência nacional, autodeterminação dos povos, não-intervenção, igualdade entre os Estados",
+                    "d) Vida, liberdade, igualdade, segurança, propriedade"
+                ],
+                answer: 0,
+                explanation: "Os objetivos fundamentais estão previstos no art. 3º da CF/88: construir uma sociedade livre, justa e solidária; garantir o desenvolvimento nacional; erradicar a pobreza e a marginalização; reduzir as desigualdades sociais e regionais; promover o bem de todos."
+            },
+            {
+                question: "38. Quais são os princípios que regem a República Federativa do Brasil em suas relações internacionais?",
+                options: [
+                    "a) Soberania, cidadania, dignidade da pessoa humana, valores sociais do trabalho, pluralismo político",
+                    "b) Independência nacional, autodeterminação dos povos, não-intervenção, igualdade entre os Estados",
+                    "c) Construir uma sociedade livre, justa e solidária; garantir o desenvolvimento nacional; erradicar a pobreza",
+                    "d) Legalidade, impessoalidade, moralidade, publicidade, eficiência"
+                ],
+                answer: 1,
+                explanation: "Os princípios das relações internacionais estão previstos no art. 4º da CF/88: independência nacional, autodeterminação dos povos, não-intervenção, igualdade entre os Estados, defesa da paz, solução pacífica dos conflitos, repúdio ao terrorismo e ao racismo, cooperação entre os povos, concessão de asilo político."
+            },
+            {
+                question: "39. O que é eficácia horizontal dos direitos fundamentais?",
+                options: [
+                    "a) Aplicação dos direitos fundamentais nas relações entre particulares",
+                    "b) Aplicação dos direitos fundamentais apenas nas relações com o Estado",
+                    "c) Eficácia imediata dos direitos fundamentais",
+                    "d) Expansão territorial dos direitos fundamentais"
+                ],
+                answer: 0,
+                explanation: "Eficácia horizontal dos direitos fundamentais é a aplicação desses direitos nas relações entre particulares, e não apenas nas relações entre indivíduo e Estado."
+            },
+            {
+                question: "40. Qual a importância dos direitos fundamentais na ordem constitucional?",
+                options: [
+                    "a) São a expressão jurídica da dignidade da pessoa humana",
+                    "b) Servem apenas como diretrizes programáticas",
+                    "c) Têm aplicação apenas simbólica",
+                    "d) Limitam-se aos direitos individuais"
+                ],
+                answer: 0,
+                explanation: "Os direitos fundamentais são a expressão jurídica da dignidade da pessoa humana, constituindo o núcleo essencial de todo o ordenamento constitucional."
+            }
+        ];
+
+        // Funções para gerenciar o simulado
+        document.addEventListener('DOMContentLoaded', function() {
+            // Configuração das abas
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tabId = btn.getAttribute('data-tab');
+                    
+                    // Atualiza botões ativos
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    // Atualiza conteúdos ativos
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    document.getElementById(tabId).classList.add('active');
+                    
+                    // Se for a aba do simulado, inicializa as questões
+                    if (tabId === 'simulado') {
+                        initializeQuiz();
+                    }
+                });
+            });
+            
+            // Inicializa o simulado se já estiver na aba correta
+            if (document.getElementById('simulado').classList.contains('active')) {
+                initializeQuiz();
+            }
+            
+            // Configura o botão de finalizar
+            document.getElementById('finish-btn').addEventListener('click', finishQuiz);
+        });
+        
+        function initializeQuiz() {
+            const quizForm = document.getElementById('quiz-form');
+            quizForm.innerHTML = ''; // Limpa o formulário
+            
+            // Cria as questões
+            questions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.id = `question-${index}`;
+                
+                let optionsHTML = '';
+                q.options.forEach((option, optIndex) => {
+                    optionsHTML += `
+                        <label class="option">
+                            <input type="radio" name="question-${index}" value="${optIndex}">
+                            ${option}
+                        </label>
+                    `;
+                });
+                
+                questionDiv.innerHTML = `
+                    <div class="question-number">Questão ${index + 1}</div>
+                    <div class="question-text">${q.question}</div>
+                    <div class="options">${optionsHTML}</div>
+                    <div class="feedback" id="feedback-${index}"></div>
+                `;
+                
+                quizForm.appendChild(questionDiv);
+                
+                // Adiciona evento para marcar a resposta
+                const options = questionDiv.querySelectorAll('input[type="radio"]');
+                options.forEach(option => {
+                    option.addEventListener('change', () => {
+                        checkAnswer(index, parseInt(option.value));
+                    });
+                });
+            });
+            
+            // Mostra o botão de finalizar
+            document.getElementById('finish-btn').style.display = 'block';
+            document.getElementById('results').style.display = 'none';
+        }
+        
+        function checkAnswer(questionIndex, selectedOption) {
+            const question = questions[questionIndex];
+            const feedback = document.getElementById(`feedback-${questionIndex}`);
+            
+            if (selectedOption === question.answer) {
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = `<strong>Correto!</strong> ${question.explanation}`;
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.innerHTML = `<strong>Incorreto.</strong> A resposta correta é: ${question.options[question.answer]}. ${question.explanation}`;
+            }
+            
+            feedback.style.display = 'block';
+        }
+        
+        function finishQuiz() {
+            let correctAnswers = 0;
+            const wrongAnswers = [];
+            
+            // Conta as respostas corretas
+            questions.forEach((q, index) => {
+                const selectedOption = document.querySelector(`input[name="question-${index}"]:checked`);
+                
+                if (selectedOption && parseInt(selectedOption.value) === q.answer) {
+                    correctAnswers++;
+                } else {
+                    wrongAnswers.push({
+                        question: q.question,
+                        correctAnswer: q.options[q.answer],
+                        explanation: q.explanation
+                    });
+                }
+            });
+            
+            // Calcula a pontuação
+            const score = (correctAnswers / questions.length) * 100;
+            
+            // Exibe os resultados
+            document.getElementById('score').textContent = `Você acertou ${correctAnswers} de ${questions.length} questões (${score.toFixed(1)}%)`;
+            
+            const resultDetails = document.getElementById('result-details');
+            resultDetails.innerHTML = '';
+            
+            if (wrongAnswers.length > 0) {
+                resultDetails.innerHTML += '<h3>Questões com erro:</h3>';
+                
+                wrongAnswers.forEach((answer, index) => {
+                    resultDetails.innerHTML += `
+                        <div class="wrong-answer">
+                            <div class="wrong-question">${index + 1}. ${answer.question}</div>
+                            <div class="correct-answer"><strong>Resposta correta:</strong> ${answer.correctAnswer}</div>
+                            <div class="explanation">${answer.explanation}</div>
+                        </div>
+                    `;
+                });
+            } else {
+                resultDetails.innerHTML = '<p>Parabéns! Você acertou todas as questões.</p>';
+            }
+            
+            // Mostra os resultados e oculta o formulário
+            document.getElementById('quiz-form').style.display = 'none';
+            document.getElementById('finish-btn').style.display = 'none';
+            document.getElementById('results').style.display = 'block';
+            
+            // Rolagem para os resultados
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
